@@ -1,53 +1,85 @@
-# PolyGen: Generative Text-to-3D Asset Pipeline
+# PolyGen – Text-to-3D Asset Pipeline
 
-## Overview
+## Project Overview
 
-PolyGen is a Generative AI-based project designed to explore the process of transforming natural language descriptions into 3D assets. The project aims to simplify 3D asset creation by allowing users to describe an object using text prompts and generate corresponding 3D representations.
+PolyGen is a Python-based prototype that explores a text-driven workflow for creating simple 3D assets.
 
-The pipeline focuses on prompt processing, procedural 3D object generation, visualization, and asset export, providing a foundation for AI-assisted 3D content creation.
+The application accepts natural-language descriptions, identifies supported shapes and selected properties, generates procedural 3D geometry, displays an interactive preview, and allows users to download generated assets.
 
-## Problem Statement
+The project demonstrates how prompt processing and procedural geometry generation can be combined in a simple application.
 
-Creating 3D models traditionally requires specialized software, technical knowledge, and considerable time. Beginners and developers may find it difficult to create 3D assets manually.
+**Note:** The current prototype uses rule-based prompt processing and procedural geometry. It is not yet integrated with a trained AI text-to-3D model.
 
-PolyGen aims to make this process more accessible by introducing a text-based workflow in which users can describe an object and explore its generated 3D representation.
+## Project Objectives
 
-## Objectives
-
-- Develop a text-driven 3D asset generation workflow.
-- Explore Generative AI concepts and prompt engineering.
-- Convert natural-language descriptions into structured generation instructions..
-- Generate and visualize basic 3D objects.
-- Provide a simple and user-friendly interface.
-- Support exporting generated assets for further use.
-- Build a modular and extensible Python application.
+- Explore text-based 3D asset creation.
+- Process natural-language object descriptions.
+- Identify supported primitive shapes.
+- Detect basic colour and material keywords.
+- Generate procedural 3D meshes.
+- Display interactive 3D previews.
+- Provide OBJ and JSON download options.
+- Develop a modular Python application.
 
 ## Key Features
 
-- Text-based input for object descriptions.
-- Prompt processing and interpretation.
-- Procedural 3D object generation.
-- Interactive 3D visualization.
-- Modular Python architecture.
-- Download/export support for generated assets.
-- Extensible design for future AI model integration.
-
-## Project Workflow
-
-1. **User Input** – The user enters a natural-language description of the desired object.
-2. **Prompt Processing** – The input is analyzed and converted into generation parameters.
-3. **3D Generation** – The application generates a 3D representation using the implemented generation pipeline.
-4. **Visualization** – The generated object is displayed for preview.
-5. **Export** – The generated asset can be exported for further use, depending on supported functionality.
+- Text prompt input through Streamlit.
+- Prompt processing and keyword recognition.
+- Cube, sphere, cylinder, cone and simple robot recognition.
+- Basic colour and material detection.
+- Procedural 3D geometry generation.
+- Interactive 3D visualization using Plotly.
+- OBJ file download.
+- JSON specification download.
+- Unit testing for application modules.
 
 ## Technology Stack
 
-- **Programming Language:** Python
-- **Frontend / Interface:** Streamlit
-- **3D Visualization:** Plotly
-- **Numerical Processing:** NumPy
-- **3D Geometry & Asset Processing:** Python-based geometry tools and libraries
-- **Development Tools:** Git, GitHub, VS Code
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Streamlit | Application interface |
+| Plotly | 3D visualization |
+| unittest | Unit testing |
+| Git | Version control |
+| GitHub | Code hosting |
+
+## Project Workflow
+
+1. User enters a text description.
+2. The prompt-processing module analyzes the input.
+3. Object shape and properties are identified.
+4. A structured object specification is prepared.
+5. The procedural generator creates 3D geometry.
+6. Plotly displays the generated object.
+7. The user can download the geometry as an OBJ file or its specification as JSON.
+
+## System Architecture
+
+```text
+       User
+        |
+        v
+   Text Prompt Input
+        |
+        v
+   Prompt Processing
+        |
+        v
+  Object Specification
+        |
+        v
+ Procedural 3D Generation
+        |
+        v
+ Interactive 3D Preview
+        |
+        v
+     Asset Export
+      /       \
+     v         v
+    OBJ       JSON
+```
 
 ## Project Structure
 
@@ -55,24 +87,33 @@ PolyGen aims to make this process more accessible by introducing a text-based wo
 PolyGen-Text-to-3D-Asset-Pipeline/
 │
 ├── app.py
-├── requirements.txt
 ├── README.md
+├── requirements.txt
 ├── .gitignore
+├── run_windows.bat
+├── run_tests_windows.bat
 │
 ├── src/
-│   └── Core generation modules
+│   ├── __init__.py
+│   ├── generator.py
+│   ├── prompt_processor.py
+│   └── primitive_generator.py
 │
-├── assets/
-│   └── Project resources
+├── tests/
+│   ├── test_generator.py
+│   └── test_pipeline.py
 │
-├── docs/
-│   └── Project documentation
-│
-└── tests/
-    └── Test modules
+└── docs/
+    ├── architecture.md
+    ├── project_documentation.md
+    ├── testing_strategy.md
+    ├── week1_progress.md
+    ├── week2_progress.md
+    ├── week3_progress.md
+    └── week4_progress.md
 ```
 
-## Installation & Setup
+## Installation and Setup
 
 ### 1. Clone the Repository
 
@@ -80,7 +121,7 @@ PolyGen-Text-to-3D-Asset-Pipeline/
 git clone https://github.com/YOUR-USERNAME/PolyGen-Text-to-3D-Asset-Pipeline.git
 ```
 
-### 2. Navigate to the Project Directory
+### 2. Navigate to the Project Folder
 
 ```bash
 cd PolyGen-Text-to-3D-Asset-Pipeline
@@ -92,78 +133,30 @@ cd PolyGen-Text-to-3D-Asset-Pipeline
 python -m venv venv
 ```
 
-### 4. Activate the Virtual Environment
-
-**Windows:**
+Activate it on Windows:
 
 ```bash
 venv\Scripts\activate
 ```
 
-**Linux/macOS:**
-
-```bash
-source venv/bin/activate
-```
-
-### 5. Install Dependencies
+### 4. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 6. Run the Application
+## Running the Application
+
+Execute the following command from the project root directory:
 
 ```bash
 streamlit run app.py
 ```
 
+Open the local URL displayed in the terminal to use the application.
+
 ## Example Prompts
 
-Example text descriptions that can be used to explore the text-to-3D workflow:
-
-- Create a simple wooden chair.
-- Generate a futuristic sports car.
-- Create a small round table with three legs.
-- Generate a simple house with a triangular roof.
-- Create a low-poly tree with a trunk and branches.
-
-## Applications
-
-- Rapid prototyping of 3D objects.
-- Game asset exploration.
-- Educational 3D modeling.
-- Concept visualization.
-- AI-assisted creative design.
-- Early-stage asset development for digital environments.
-
-## Future Scope
-
-- Integration with advanced text-to-3D AI models.
-- Improved prompt understanding and object classification.
-- Generation of more complex geometries.
-- Support for additional 3D file formats.
-- Enhanced material and texture generation.
-- Improved rendering and visualization.
-- Integration with external 3D design workflows.
-
-## Learning Outcomes
-
-- Understanding Generative AI workflows.
-- Practical application of Python programming.
-- Prompt engineering and text processing.
-- Procedural 3D geometry generation.
-- Interactive application development using Streamlit.
-- Project structuring and version control with Git and GitHub.
-- Testing, documentation, and software development practices.
-
-## Project Information
-
-**Project Name:** PolyGen – Generative Text-to-3D Asset Pipeline  
-**Domain:** Generative Artificial Intelligence  
-**Language:** Python  
-**Project Type:** AI-based 3D asset generation
-
----
-
-*PolyGen explores the intersection of Generative AI, natural language processing, and 3D content creation to make asset generation more accessible and efficient.*
+- Create a red cube.
+- Generate a blue sphere.
+- Create
