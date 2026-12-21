@@ -8,7 +8,7 @@ The application accepts natural-language descriptions, identifies supported shap
 
 The project demonstrates how prompt processing and procedural geometry generation can be combined in a simple application.
 
-**Note:** The current prototype uses rule-based prompt processing and procedural geometry. It is not yet integrated with a trained AI text-to-3D model.
+**Note:** The current prototype uses rule-based prompt processing and procedural geometry. It is not yet integrated with the trained AI text-to-3D model.
 
 ## Project Objectives
 
@@ -19,7 +19,7 @@ The project demonstrates how prompt processing and procedural geometry generatio
 - Generate procedural 3D meshes.
 - Display interactive 3D previews.
 - Provide OBJ and JSON download options.
-- Develop a modular Python application.
+- Develop a modular Python applications.
 
 ## Key Features
 
