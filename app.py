@@ -1,4 +1,4 @@
-""""Streamlit interface for the PolyGen procedural 3D asset prototype.""""
+"""Streamlit interface for the PolyGen procedural 3D asset prototype."""
 
 import json
 import re
