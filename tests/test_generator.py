@@ -11,7 +11,7 @@ class TestPolyGenGenerator(unittest.TestCase):
     def test_cube_generation(self):
         result = generate_asset_spec("Create a cube")
         self.assertEqual(result["shape"], "cube")
-        self.assertTrue(result["supported"])
+        self.assertTrue(result["supported"]) 
 
     def test_box_alias(self):
         result = generate_asset_spec("Create a box")
