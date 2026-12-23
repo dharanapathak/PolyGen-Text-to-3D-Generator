@@ -6,7 +6,7 @@ PolyGen is a Python-based prototype that explores a text-driven workflow for cre
 
 The application accepts natural-language descriptions, identifies supported shapes and selected properties, generates procedural 3D geometry, displays an interactive preview, and allows users to download generated assets.
 
-The project demonstrates how prompt processing and procedural geometry generation can be combined in a simple application.
+The project demonstrates how prompt processing and procedural geometry generation can be combined in a simple applications.
 
 **Note:** The current prototype uses rule-based prompt processing and procedural geometry. It is not yet integrated with the trained AI text-to-3D model.
 
@@ -25,7 +25,7 @@ The project demonstrates how prompt processing and procedural geometry generatio
 
 - Text prompt input through Streamlit.
 - Prompt processing and keyword recognition.
-- Cube, sphere, cylinder, cone and simple robot recognition.
+- Cube, sphere, cylinder, cone and simple robot recognition. 
 - Basic colour and material detection.
 - Procedural 3D geometry generation.
 - Interactive 3D visualization using Plotly.
