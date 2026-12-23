@@ -13,7 +13,7 @@ class PromptProcessorTests(unittest.TestCase):
         self.assertEqual(process_prompt("Create a block")["shape"], "cube")
 
     def test_all_supported_shapes(self):
-        cases = {
+        cases  = {
             "make a sphere": "sphere",
             "make a cylinder": "cylinder",
             "make a cone": "cone",
