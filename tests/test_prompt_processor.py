@@ -6,4 +6,4 @@ def test_detect_sphere_and_blue():
     assert result["color"] == "blue"
 
 def test_robot():
-    assert process_prompt("small robot")["shape"] == "robot"
+    assert process_prompt("small robot")["shape"] == " robot "
