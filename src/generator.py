@@ -1,4 +1,4 @@
-"""PolyGen prompt processing and asset specification module."""
+"""PolyGen prompt processing and asset the specification module."""
 
 import re
 
